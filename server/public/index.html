@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Life Project — Lite</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="hdr">
+    <div>
+      <div class="title">Life Project — Lite</div>
+      <div class="sub">Paste daily_plan.v1 • Track • Generate daily_report.v1 • Persisted</div>
+    </div>
+    <div class="flex">
+      <button id="tabDashboard" class="tab active">Today</button>
+      <button id="tabPlan" class="tab">Plan</button>
+      <button id="tabWellness" class="tab">Wellness</button>
+      <button id="tabAdmin" class="tab">Admin</button>
+      <button id="tabHelp" class="tab">Help</button>
+    </div>
+  </header>
+
+  <main id="viewDashboard" class="view">
+    <section class="panel">
+      <h3>Today</h3>
+      <div class="grid-3">
+        <div><div class="label">Project</div><select id="selProject"></select></div>
+        <div><div class="label">Date</div><input id="inpDate" type="date"></div>
+        <div class="kv"><button class="btn" id="btnLoadDay">Load</button><span class="pill" id="statusLoad">—</span></div>
+      </div>
+      <div id="todayPlanWrap" class="stack"></div>
+      <div class="sep"></div>
+      <div class="grid-3">
+        <div><div class="label">Deep blocks (×50′)</div>
+          <select id="selDeep"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option></select></div>
+        <div>
+          <div class="label">MVD (Minimum Viable Day)</div>
+          <label class="check" title="Tick if you met your baseline day (habits + essentials)"><input id="chkMvd" type="checkbox"> Yes</label>
+        </div>
+        <div>
+          <div class="label">Habits</div>
+          <div class="checks">
+            <label class="check"><input id="chkAnki" type="checkbox"> Anki</label>
+            <label class="check"><input id="chkSun" type="checkbox"> Sun</label>
+            <label class="check"><input id="chkLights" type="checkbox"> Lights-out</label>
+          </div>
+        </div>
+      </div>
+      <div class="stack">
+        <div class="label">Reflection</div>
+        <textarea id="txtReflection" placeholder="What shipped? Leaks? One tweak?"></textarea>
+      </div>
+      <div class="kv" style="margin-top:10px">
+        <button class="btn green" id="btnSaveReport">Save daily_report.v1</button>
+        <button class="btn" id="btnDownloadReport">Download report JSON</button>
+        <span class="pill" id="statusReport">—</span>
+      </div>
+    </section>
+  </main>
+
+  <main id="viewPlan" class="view hide">
+    <section class="panel">
+      <h3>Paste daily_plan.v1</h3>
+      <textarea id="txtPlan" placeholder='{"schema":"daily_plan.v1", ...}'></textarea>
+      <div class="kv">
+        <button class="btn" id="btnSavePlan">Save plan</button>
+        <span class="pill" id="statusPlan">—</span>
+      </div>
+      <div class="sep"></div>
+      <div id="planPreview" class="notice">Plan preview will render here after save/load.</div>
+    </section>
+  </main>
+
+  <main id="viewWellness" class="view hide">
+    <section class="panel">
+      <h3>Wellness (separate from todos)</h3>
+      <div class="grid-3">
+        <div><div class="label">Sleep hours</div><input id="wSleep" type="number" step="0.1"></div>
+        <div><div class="label">Phone minutes</div><input id="wPhone" type="number"></div>
+        <div><div class="label">Porn</div><select id="wPorn"><option value="false">No</option><option value="true">Yes</option></select></div>
+      </div>
+      <div class="grid-3">
+        <div><div class="label">Gym</div><select id="wGym"><option value="false">No</option><option value="true">Yes</option></select></div>
+        <div><div class="label">Run (min)</div><input id="wRunMin" type="number"></div>
+        <div><div class="label">Run distance (km)</div><input id="wRunKm" type="number" step="0.01"></div>
+      </div>
+      <div class="grid-3">
+        <div><div class="label">Run RPE (1-10)</div><input id="wRpe" type="number" min="1" max="10"></div>
+        <div><div class="label">Meditation (min)</div><input id="wMed" type="number"></div>
+        <div><div class="label">Food order</div><select id="wFood"><option value="false">No</option><option value="true">Yes</option></select></div>
+      </div>
+      <div class="kv" style="margin-top:10px">
+        <button class="btn" id="btnSaveWellness">Save wellness</button>
+        <span class="pill" id="statusWellness">—</span>
+      </div>
+    </section>
+  </main>
+
+  <main id="viewAdmin" class="view hide">
+    <section class="panel">
+      <h3>Admin</h3>
+      <div class="grid-3">
+        <div><div class="label">Name</div><input id="prjName" placeholder="Staff-Prep"></div>
+        <div><div class="label">Start date</div><input id="prjStart" type="date"></div>
+        <div><div class="label">Weeks</div><input id="prjWeeks" type="number" value="7"></div>
+      </div>
+      <div class="stack">
+        <div class="label">Metrics JSON (name + weekly_target)</div>
+        <textarea id="prjMetrics" placeholder='[{"name":"DSA","weekly_target":20},{"name":"Videos","weekly_target":3}]'></textarea>
+      </div>
+      <div class="kv">
+        <button class="btn" id="btnCreateProject">Create project</button>
+        <span class="pill" id="statusProject">—</span>
+      </div>
+      <div class="sep"></div>
+      <div class="kv">
+        <button class="btn" id="btnExportAll">Export all data (JSON)</button>
+        <span class="pill" id="statusExport">—</span>
+      </div>
+    </section>
+  </main>
+
+  <main id="viewHelp" class="view hide">
+    <section class="panel">
+      <h3>Help • JSON Examples</h3>
+      <div class="stack">
+        <div class="label">daily_plan.v1</div>
+        <pre class="code">{
+  "schema":"daily_plan.v1",
+  "project":"Staff-Prep",
+  "date":"2025-09-06",
+  "week_index":1,
+  "top3":[
+    {"id":"t1","title":"DSA 2 mediums + post-mortem","required":true,"tags":["DSA"],"est_effort_min":90},
+    {"id":"t2","title":"BaaS: TenantContextResolver + tests","required":true,"tags":["Project"],"est_effort_min":120},
+    {"id":"t3","title":"Run intervals 6×3′/2′","required":true,"tags":["Run"],"est_effort_min":50}
+  ],
+  "tasks":[{"id":"t4","title":"Anki 15′","type":"habit","required":true}],
+  "wellness_targets":{"sleep_hours_min":7,"phone_minutes_max":90,"porn_disallowed":true},
+  "success_rule":"mvd_plus_two"
+}</pre>
+
+        <div class="label">daily_report.v1</div>
+        <pre class="code">{
+  "schema":"daily_report.v1",
+  "project":"Staff-Prep",
+  "date":"2025-09-06",
+  "top3":[{"id":"t1","status":"done","percent_done":100,"rating_confidence":8}],
+  "tasks":[{"id":"t4","status":"done"}],
+  "wellness":{"sleep_hours":6.5,"phone_minutes":110,"porn":false},
+  "blocks":{"deep":2},"mvd":true,"anki":true,"sunlight":true,"lights_out_on_time":false,
+  "reflection":"Slipped on phone; fix: charge in living room."}</pre>
+      </div>
+    </section>
+  </main>
+
+</div>
+<script src="/app.js"></script>
+</body>
+</html>

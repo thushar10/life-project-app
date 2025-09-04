@@ -1,0 +1,52 @@
+:root{
+  --bg:#0b0f14;--panel:#121822;--panel2:#0e141d;--text:#eaf2ff;--muted:#93a1b3;
+  --green:#22c55e;--red:#ef4444;--yellow:#f59e0b;--border:#1f2a37
+}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);
+  font-family:system-ui,-apple-system,Segoe UI,Roboto,Inter,Helvetica,Arial,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:18px}
+.hdr{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-bottom:12px;flex-wrap:wrap}
+.title{font-size:20px;font-weight:800}
+.sub{color:var(--muted);font-size:13px}
+.panel{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--border);
+  border-radius:14px;padding:14px;margin-bottom:12px}
+.label{font-size:12px;color:var(--muted);margin:6px 0}
+input,select,textarea{background:#0c121b;color:var(--text);border:1px solid var(--border);border-radius:10px;padding:9px;font-size:14px;width:100%;outline:none}
+textarea{min-height:120px;resize:vertical}
+.btn{background:#101827;border:1px solid var(--border);color:var(--text);padding:9px 12px;border-radius:10px;cursor:pointer;font-size:14px}
+.btn:hover{border-color:#2b3a4f}
+.flex{display:flex;gap:8px;align-items:center}
+.tab{padding:8px 10px;border:1px solid var(--border);border-radius:9px;background:#0c121b;color:var(--muted);cursor:pointer}
+.tab.active{color:var(--text);border-color:#3b82f6;background:linear-gradient(180deg,#0f172a,#0b1020)}
+.kv{display:flex;gap:10px;align-items:center}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.pill{padding:6px 10px;border-radius:999px;border:1px solid var(--border);background:#0c121b;color:var(--muted);font-size:12px}
+.sep{height:1px;background:var(--border);margin:10px 0}
+.notice{border:1px dashed #334155;background:#0c131e;padding:10px;border-radius:10px;color:#cbd5e1;font-size:13px}
+.code{white-space:pre-wrap;background:#0a0f18;border:1px solid var(--border);border-radius:10px;padding:10px;font-size:12px;color:#cfe1ff}
+.hide{display:none}
+.stack{display:flex;flex-direction:column;gap:8px}
+.check{display:flex;gap:6px;align-items:center}
+.progress{height:12px;background:#0b1220;border:1px solid var(--border);border-radius:999px;overflow:hidden}
+.bar{height:100%;background:linear-gradient(90deg,var(--green),#00d084);width:0%}
+.bar.red{background:linear-gradient(90deg,var(--red),#b91c1c)}
+.bar.yellow{background:linear-gradient(90deg,var(--yellow),#d97706)}
+.task{border:1px solid var(--border);border-radius:10px;padding:10px;background:#0c121b}
+.badge{font-size:12px;color:#9ecaff}
+
+/* Responsive tweaks so Today panel doesn't look squished on smaller widths */
+@media (max-width: 900px){
+  .grid-3{grid-template-columns:1fr 1fr}
+}
+@media (max-width: 600px){
+  .grid-3{grid-template-columns:1fr}
+}
+
+/* Tighten labels inside grid cells */
+.grid-3 .label{margin:4px 0}
+
+/* Task card spacing */
+.task{margin-bottom:8px}
+
+/* Inline group for habit checkboxes */
+.checks{display:flex;gap:14px;flex-wrap:wrap;align-items:center}

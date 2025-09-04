@@ -1,0 +1,16 @@
+services:
+  app:
+    build: ./server
+    ports:
+      - "8080:8080"
+    volumes:
+      - lp_data:/data
+      # Live-reload static assets (HTML/CSS/JS) without rebuilding the image
+      - /Users/thusharsujir/maang/life-project-app/server/public:/app/public:ro
+    environment:
+      - NODE_ENV=production
+      - APP_PORT=8080
+      # Disable static cache headers so browser picks up changes on refresh
+      - DISABLE_STATIC_CACHE=1
+volumes:
+  lp_data:

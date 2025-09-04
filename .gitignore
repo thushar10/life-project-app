@@ -1,0 +1,48 @@
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Logs
+logs/
+*.log
+*.log.*
+lerna-debug.log
+
+# Build / coverage / caches
+dist/
+build/
+coverage/
+.nyc_output/
+.cache/
+.tmp/
+.temp/
+
+# IDE / editor
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Env files
+.env
+.env.*
+!.env.example
+
+# Docker / compose overrides
+docker-data/
+*.local.yml
+
+# SQLite (if run with local DATA_DIR)
+*.db
+*.db-shm
+*.db-wal
+
+# App exports
+life_project_export.json
+

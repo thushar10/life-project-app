@@ -57,6 +57,7 @@ document.getElementById('tabPlan').onclick = ()=> showTab('Plan');
 document.getElementById('tabWellness').onclick = ()=> showTab('Wellness');
 document.getElementById('tabAdmin').onclick = ()=> showTab('Admin');
 document.getElementById('tabHelp').onclick = ()=> showTab('Help');
+document.getElementById('tabProgress').onclick = ()=> showTab('Progress');
 
 // === Populate projects ===
 async function refreshProjects() {
@@ -68,6 +69,14 @@ async function refreshProjects() {
     o.value=p.name; o.textContent=p.name;
     sel.appendChild(o);
   });
+  // progress selector too
+  const selp = document.getElementById('selProjectProg');
+  if (selp){
+    selp.innerHTML='';
+    projects.forEach(p=>{
+      const o=document.createElement('option'); o.value=p.name; o.textContent=p.name; selp.appendChild(o);
+    });
+  }
 }
 refreshProjects();
 
@@ -348,3 +357,83 @@ document.getElementById('btnExportAll').onclick = async ()=>{
 
 // Default view
 showTab('Dashboard');
+
+// === Progress view ===
+document.getElementById('progDate').value = todayISO();
+
+document.getElementById('btnLoadProgress').onclick = async ()=>{
+  const project = document.getElementById('selProjectProg').value;
+  const asof = document.getElementById('progDate').value;
+  const data = await api.exportAll();
+  renderProgress(project, asof, data);
+};
+
+function pct(n){ return Math.max(0, Math.min(100, Math.round(n))); }
+
+function renderProgress(project, asof, data){
+  const wrap = document.getElementById('progWrap'); wrap.innerHTML='';
+  const plans = data.days.filter(d=>d.project===project).reduce((m,d)=>{m[d.date]=d.data; return m;}, {});
+  const reps  = data.reports.filter(r=>r.project===project).reduce((m,r)=>{m[r.date]=r.data; return m;}, {});
+
+  // today completion %
+  const plan = plans[asof]; const rep = reps[asof];
+  let todayPct = 0;
+  if (plan && rep){
+    const all = [...(plan.top3||[]), ... (plan.tasks||[])];
+    const byId = {};
+    (rep.top3||[]).forEach(x=>byId[x.id]=x);
+    (rep.tasks||[]).forEach(x=>byId[x.id]=x);
+    const scores = all.map(t=>{
+      const r = byId[t.id];
+      if (!r) return 0;
+      if (r.status==='done') return 100;
+      if (r.status==='partial') return Number(r.percent_done||0);
+      return 0;
+    });
+    todayPct = scores.length? scores.reduce((a,b)=>a+b,0)/scores.length : 0;
+  }
+
+  // streaks (MVD true on consecutive recent days)
+  const dates = Object.keys(reps).sort();
+  let best=0, cur=0;
+  const isoToNum = s => new Date(s).getTime();
+  for (let i=0;i<dates.length;i++){
+    const d = dates[i];
+    if (reps[d]?.mvd){
+      // consecutive days only if date difference ≤ 2 days (allow one gap day)
+      if (i>0 && (isoToNum(d)-isoToNum(dates[i-1])) <= 2*86400000){ cur+=1; } else { cur=1; }
+      if (cur>best) best=cur;
+    } else { cur=0; }
+  }
+
+  // simple totals by tag (DSA / Video) + runs
+  let dsaDone=0, videoDone=0, runs=0;
+  dates.forEach(d=>{
+    const p = plans[d]; const r = reps[d];
+    if (!p || !r) return;
+    const tagDone = (tag)=>{
+      const idSet = new Set((p.top3||[]).filter(t=>t.tags?.includes(tag)).map(t=>t.id)
+                        .concat((p.tasks||[]).filter(t=>t.tags?.includes(tag)).map(t=>t.id)));
+      const doneIds = new Set([...(r.top3||[]),...(r.tasks||[])]
+                        .filter(x=>x.status==='done').map(x=>x.id));
+      return [...idSet].filter(id=>doneIds.has(id)).length;
+    };
+    dsaDone += tagDone('DSA');
+    videoDone += tagDone('Video');
+    if (r.wellness?.run?.done) runs += 1;
+  });
+
+  // Render
+  wrap.innerHTML = `
+    <div class="stack">
+      <div><b>Today’s completion</b> (${pct(todayPct)}%)</div>
+      <div class="progress"><div class="bar" style="width:${pct(todayPct)}%"></div></div>
+
+      <div class="grid-3">
+        <div class="notice"><b>MVD streak</b><br>${cur} days</div>
+        <div class="notice"><b>Best streak</b><br>${best} days</div>
+        <div class="notice"><b>Totals</b><br>DSA done: ${dsaDone} • Runs: ${runs} • Videos: ${videoDone}</div>
+      </div>
+    </div>
+  `;
+}

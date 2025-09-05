@@ -19,6 +19,7 @@
       <button id="tabWellness" class="tab">Wellness</button>
       <button id="tabAdmin" class="tab">Admin</button>
       <button id="tabHelp" class="tab">Help</button>
+      <button id="tabProgress" class="tab">Progress</button>
     </div>
   </header>
 
@@ -60,6 +61,18 @@
     </section>
   </main>
 
+  <main id="viewProgress" class="view hide">
+    <section class="panel">
+      <h3>Progress</h3>
+      <div class="grid-3">
+        <div><div class="label">Project</div><select id="selProjectProg"></select></div>
+        <div><div class="label">As of date</div><input id="progDate" type="date"></div>
+        <div class="kv"><button class="btn" id="btnLoadProgress">Refresh</button></div>
+      </div>
+      <div id="progWrap" class="stack"></div>
+    </section>
+  </main>
+
   <main id="viewPlan" class="view hide">
     <section class="panel">
       <h3>Paste daily_plan.v1</h3>
@@ -79,7 +92,7 @@
       <div class="grid-3">
         <div><div class="label">Sleep hours</div><input id="wSleep" type="number" step="0.1"></div>
         <div><div class="label">Phone minutes</div><input id="wPhone" type="number"></div>
-        <div><div class="label">Porn</div><select id="wPorn"><option value="false">No</option><option value="true">Yes</option></select></div>
+        <div><div class="label">See</div><select id="wSee"><option value="false">No</option><option value="true">Yes</option></select></div>
       </div>
       <div class="grid-3">
         <div><div class="label">Gym</div><select id="wGym"><option value="false">No</option><option value="true">Yes</option></select></div>
@@ -138,7 +151,7 @@
     {"id":"t3","title":"Run intervals 6×3′/2′","required":true,"tags":["Run"],"est_effort_min":50}
   ],
   "tasks":[{"id":"t4","title":"Anki 15′","type":"habit","required":true}],
-  "wellness_targets":{"sleep_hours_min":7,"phone_minutes_max":90,"porn_disallowed":true},
+  "wellness_targets":{"sleep_hours_min":7,"phone_minutes_max":90,"see_disallowed":true},
   "success_rule":"mvd_plus_two"
 }</pre>
 
@@ -149,7 +162,7 @@
   "date":"2025-09-06",
   "top3":[{"id":"t1","status":"done","percent_done":100,"rating_confidence":8}],
   "tasks":[{"id":"t4","status":"done"}],
-  "wellness":{"sleep_hours":6.5,"phone_minutes":110,"porn":false},
+  "wellness":{"sleep_hours":6.5,"phone_minutes":110,"see":false},
   "blocks":{"deep":2},"mvd":true,"anki":true,"sunlight":true,"lights_out_on_time":false,
   "reflection":"Slipped on phone; fix: charge in living room."}</pre>
       </div>

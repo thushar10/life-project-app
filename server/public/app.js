@@ -218,7 +218,7 @@ function hydrateWellnessUI(wel){
   if(!wel) { // clear UI
     document.getElementById('wSleep').value='';
     document.getElementById('wPhone').value='';
-    document.getElementById('wPorn').value='false';
+    document.getElementById('wSee').value='false';
     document.getElementById('wGym').value='false';
     document.getElementById('wRunMin').value='';
     document.getElementById('wRunKm').value='';
@@ -229,7 +229,7 @@ function hydrateWellnessUI(wel){
   }
   document.getElementById('wSleep').value = wel.sleep_hours ?? '';
   document.getElementById('wPhone').value = wel.phone_minutes ?? '';
-  document.getElementById('wPorn').value = String(!!wel.porn);
+  document.getElementById('wSee').value = String(!!wel.see);
   document.getElementById('wGym').value = String(!!wel.gym?.done);
   document.getElementById('wRunMin').value = wel.run?.duration_min ?? '';
   document.getElementById('wRunKm').value = wel.run?.distance_km ?? '';
@@ -245,7 +245,7 @@ document.getElementById('btnSaveWellness').onclick = async ()=>{
   const data={
     sleep_hours: Number(document.getElementById('wSleep').value||0),
     phone_minutes: Number(document.getElementById('wPhone').value||0),
-    porn: document.getElementById('wPorn').value==='true',
+    see: document.getElementById('wSee').value==='true',
     gym: { done: document.getElementById('wGym').value==='true' },
     run: {
       done: (Number(document.getElementById('wRunMin').value||0)>0)||(Number(document.getElementById('wRunKm').value||0)>0),
@@ -289,7 +289,7 @@ document.getElementById('btnSaveReport').onclick = async ()=>{
   const wellnessPayload = {
     sleep_hours: Number(document.getElementById('wSleep').value||0),
     phone_minutes: Number(document.getElementById('wPhone').value||0),
-    porn: document.getElementById('wPorn').value==='true',
+    see: document.getElementById('wSee').value==='true',
     gym: { done: document.getElementById('wGym').value==='true' },
     run: {
       done: (Number(document.getElementById('wRunMin').value||0)>0)||(Number(document.getElementById('wRunKm').value||0)>0),

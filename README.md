@@ -64,7 +64,7 @@ Plan (`daily_plan.v1`):
     { "id": "t5", "title": "Anki 15′", "type": "habit", "required": true },
     { "id": "t6", "title": "BaaS: publish README roadmap", "required": false, "est_effort_min": 60 }
   ],
-  "wellness_targets": { "sleep_hours_min": 7, "phone_minutes_max": 90, "porn_disallowed": true },
+  "wellness_targets": { "sleep_hours_min": 7, "phone_minutes_max": 90, "see_disallowed": true },
   "success_rule": "mvd_plus_two"
 }
 ```
@@ -82,7 +82,7 @@ Report (`daily_report.v1`):
   "tasks": [
     { "id": "t5", "status": "done", "percent_done": 100, "rating_confidence": 10, "notes": "Anki done." }
   ],
-  "wellness": { "sleep_hours": 6.5, "phone_minutes": 120, "porn": false, "gym": { "done": true } },
+  "wellness": { "sleep_hours": 6.5, "phone_minutes": 120, "see": false, "gym": { "done": true } },
   "blocks": { "deep": 2 },
   "mvd": true,
   "anki": true,
@@ -136,3 +136,70 @@ Daily:
 
 Weekly:
 - Compress 7 reports into one “Weekly Log” note and update the Project
+
+
+
+
+### Appendix: ChatGPT Project setup
+
+Inside your Project, keep these three pinned tools.
+
+#### Morning Planner (pinned)
+- **Input**: latest `daily_report.v1` JSON (from last night)
+- **Output**: `daily_plan.v1` JSON for the new date
+- **Instructions**:
+  - Return only valid JSON with schema `daily_plan.v1`
+  - Date must be ISO (YYYY‑MM‑DD)
+  - Use ids `t1`, `t2`, … consistently
+  - Include exactly 3 `top3` + 2–4 support `tasks`
+  - Include `wellness_targets` and `success_rule`
+  - No prose, only JSON
+
+#### Night Auditor (pinned)
+- **Input**: `daily_report.v1` JSON (exported from the app)
+- **Output**: short debrief + tomorrow’s Top‑3 seed
+- **Instructions**:
+  - Output 3 bullets: what shipped, what leaked, one tweak
+  - Then suggest 3 Top tasks for tomorrow (titles only)
+
+#### Weekly Summarizer (pinned)
+- **Input**: 5–7 `daily_report.v1` JSONs (end of week)
+- **Output**: compressed weekly log (~1 page)
+- **Instructions**: Produce `weekly_log.v1` covering:
+  - DSA progress (# problems, key patterns)
+  - Cloud progress (what shipped in EKS/repos)
+  - Wellness averages (sleep, phone, gym)
+  - 2 strengths, 2 leaks, 1 course correction (≤ 400 words)
+
+### Detailed daily flow (in the Project)
+1) Morning (Plan)
+- Paste yesterday’s `daily_report.v1` into Morning Planner
+- Copy the `daily_plan.v1` it returns → paste into app (Plan → Save)
+- Today tab → set date → Load → tasks appear
+
+2) Throughout day
+- Work from Today view; update wellness as you go
+
+3) Night (Report)
+- Click Save `daily_report.v1` → Download → paste into Night Auditor
+- It gives a debrief + seed Top‑3 for tomorrow
+- Tomorrow morning, feed both debrief and report back to Morning Planner
+
+### Weekly flow
+- At week’s end: export the week’s reports → paste into Weekly Summarizer
+- Replace the Project’s `weekly_log.v1` with the compressed output (keep context tight)
+
+### Context management (avoid token bloat)
+- Don’t keep every daily report in the Project forever
+- Nightly: send `daily_report.v1` to Night Auditor, then archive locally
+- Only `SOP` + latest `weekly_log.v1` stay pinned
+
+### Strategy for JSON fidelity
+- Always instruct: “Return only valid JSON, no prose, no code fences”
+- Keep one sample schema in the Project; reuse pinned prompts to avoid drift
+
+### How others use Projects for long arcs
+- Keep 1 Master Project per theme (this repo = Staff‑Prep)
+- Pin 3–5 repeatable tools (Morning Planner / Night Auditor / Weekly Summarizer)
+- Rotate logs weekly to keep context small
+- Prefer machine‑readable artifacts (`*.v1` JSON, weekly logs, resume bullets)
